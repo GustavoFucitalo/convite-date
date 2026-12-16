@@ -1,6 +1,7 @@
 (() => {
   const btnYes = document.getElementById("btn-yes");
   const btnNo = document.getElementById("btn-no");
+  const noSlot = document.getElementById("no-slot");
   const questionView = document.getElementById("question-view");
   const celebrationView = document.getElementById("celebration-view");
   const michaelGif = document.getElementById("michael-gif");
@@ -24,6 +25,9 @@
     "https://media.giphy.com/media/tlGD7PDy1w8fK/giphy.gif",
   ];
   let fallbackIndex = 0;
+
+  const successSound = new Audio("som/chisper-success-vibraphone-triad-638320.mp3");
+  successSound.preload = "auto";
 
   michaelGif.addEventListener("error", () => {
     if (fallbackIndex < GIF_FALLBACKS.length) {
@@ -88,6 +92,10 @@
       isRoaming = true;
       // Move para document.body para evitar que backdrop-filter/transform de .card crie novo containing block
       document.body.appendChild(btnNo);
+      // Reserva o espaço original para o "Sim" não deslizar sob o cursor na hora do clique
+      noSlot.style.display = "block";
+      noSlot.style.width = `${currentRect.width}px`;
+      noSlot.style.height = `${currentRect.height}px`;
       btnNo.style.left = `${currentRect.left}px`;
       btnNo.style.top = `${currentRect.top}px`;
       btnNo.classList.add("is-roaming");
@@ -280,6 +288,9 @@
   btnYes.addEventListener("click", () => {
     if (hasAnsweredYes) return;
     hasAnsweredYes = true;
+
+    // Se o navegador bloquear ou o arquivo falhar, a comemoração segue sem som
+    successSound.play().catch(() => {});
 
     btnNo.style.display = "none";
     questionView.classList.add("hidden");
