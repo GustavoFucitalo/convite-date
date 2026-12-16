@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convite Especial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <main class="stage">
+      <section class="card" id="invite-card" aria-live="polite">
+        <!-- Estado inicial: pergunta -->
+        <div class="view-question" id="question-view">
+          <span class="badge">Convite Especial ✨</span>
+          <h1 class="question-title">Você quer sair comigo?</h1>
+          <p class="question-subtitle">
+            Prometo ótima companhia e boas risadas.
+          </p>
+
+          <div class="actions" id="actions-row">
+            <button type="button" class="btn btn-yes" id="btn-yes">Sim</button>
+            <span class="no-slot" id="no-slot" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="btn btn-no"
+              id="btn-no"
+              tabindex="-1"
+              aria-label="Não"
+            >
+              Não
+            </button>
+          </div>
+        </div>
+
+        <!-- Estado de celebração -->
+        <div class="view-celebration hidden" id="celebration-view">
+          <span class="badge badge-celebrate">Combinado! 🎉</span>
+          <h1 class="celebration-title">Muito obrigado!!</h1>
+          <p class="celebration-subtitle">
+            Você acabou de deixar o meu dia muito mais feliz.
+          </p>
+
+          <figure class="gif-frame">
+            <img
+              id="michael-gif"
+              src="https://media.giphy.com/media/IwAZ6dvvvaTtdI8SD5/giphy.gif"
+              alt="Michael Scott comemorando muito feliz"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
